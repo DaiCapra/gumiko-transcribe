@@ -116,19 +116,37 @@ public partial class MainWindow : Window
         }
     }
 
-    /// <summary>
-    /// Hides the window to the tray, so the hotkey keeps working, or quits when the settings say so. Only the
-    /// button does this: Alt+F4, the taskbar and the tray's Exit close the window and quit.
-    /// </summary>
-    // async void: an event handler. A failure reaches the app's UI-thread error handler.
-    private async void OnCloseClick(object sender, RoutedEventArgs e)
+    // Posts a system close, so the button goes through the same path as Alt+F4 and the taskbar's Close window.
+    private void OnCloseClick(object sender, RoutedEventArgs e) => SystemCommands.CloseWindow(this);
+
+    protected override void OnSourceInitialized(EventArgs e)
     {
-        if (!_settings.CloseToTray)
+        base.OnSourceInitialized(e);
+        HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(WndProc);
+    }
+
+    /// <summary>
+    /// Turns a system close (the close button, Alt+F4, the taskbar's Close window) into hiding to the tray when
+    /// the settings say so. The tray's Exit and Windows signing out shut down without one, so they still quit.
+    /// </summary>
+    private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+    {
+        const int WM_SYSCOMMAND = 0x0112;
+        const int SC_CLOSE = 0xF060;
+
+        if (msg == WM_SYSCOMMAND && (wParam.ToInt64() & 0xFFF0) == SC_CLOSE && _settings.CloseToTray)
         {
-            SystemCommands.CloseWindow(this);
-            return;
+            handled = true;
+            HideToTray();
         }
 
+        return IntPtr.Zero;
+    }
+
+    /// <summary>Hides the window to the tray, so the hotkey keeps working.</summary>
+    // async void: called from the window procedure. A failure reaches the app's UI-thread error handler.
+    private async void HideToTray()
+    {
         _tray.Visible = true;
         Hide();
 

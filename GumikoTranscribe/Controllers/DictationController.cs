@@ -25,6 +25,9 @@ public sealed class DictationController : IDictationController, IDisposable
     /// <summary>How much of the text before the caret is kept as context for a clip.</summary>
     public const int ContextChars = 1000;
 
+    /// <summary>Off for now: nothing uses the context yet, and reading it costs time on every clip.</summary>
+    public static readonly bool ReadsContext = false;
+
     private readonly IKeyboardHook _hook;
     private readonly IAudioRecorder _recorder;
     private readonly ISpeechDetector _speech;
@@ -182,7 +185,10 @@ public sealed class DictationController : IDictationController, IDisposable
                 _recorder.KeepOpen = TimeSpan.FromSeconds(settings.KeepMicrophoneOpenSeconds);
                 _recorder.Start(settings.MicrophoneId);
             });
-            recording.Context = ReadContextAsync(recording.Target);
+            if (ReadsContext)
+            {
+                recording.Context = ReadContextAsync(recording.Target);
+            }
             _recording = recording;
             SetState(new DictationState(DictationStatus.Recording));
         }
