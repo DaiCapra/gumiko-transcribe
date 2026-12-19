@@ -46,6 +46,18 @@
   <data name="Tray_Open" xml:space="preserve">
     <value>開く</value>
   </data>
+  <data name="Tray_Model" xml:space="preserve">
+    <value>モデル: {0}</value>
+  </data>
+  <data name="Tray_ManageModels" xml:space="preserve">
+    <value>モデルを管理…</value>
+  </data>
+  <data name="UnloadModel" xml:space="preserve">
+    <value>モデルをメモリから解放</value>
+  </data>
+  <data name="UnloadModel_ToolTip" xml:space="preserve">
+    <value>モデルを解放してメモリを空けます。次の録音時に再び読み込まれます。</value>
+  </data>
   <data name="Tray_Exit" xml:space="preserve">
     <value>終了</value>
   </data>

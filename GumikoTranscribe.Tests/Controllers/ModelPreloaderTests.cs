@@ -49,6 +49,29 @@ public class ModelPreloaderTests
     }
 
     [Fact]
+    public async Task Stays_Unloaded()
+    {
+        _transcriber.LoadedModelPath.Returns("tiny.bin");
+        await _preloader.UnloadAsync(Accelerator.Gpu);
+
+        await _preloader.LoadAsync(_tiny, "tiny.bin", Accelerator.Gpu);
+
+        await _transcriber.Received(1).UnloadAsync();
+        await _transcriber.DidNotReceive().LoadAsync(Arg.Any<string>(), Arg.Any<Accelerator>(), Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task Reloads_Once()
+    {
+        await _preloader.UnloadAsync(Accelerator.Gpu);
+
+        await _preloader.ReloadAsync(_tiny, "tiny.bin", Accelerator.Gpu);
+        await _preloader.ReloadAsync(_tiny, "tiny.bin", Accelerator.Gpu);
+
+        await _transcriber.Received(1).LoadAsync("tiny.bin", Accelerator.Gpu, Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
     public async Task Remembers_Gpu_Model()
     {
         _transcriber.UsesGpu.Returns(true);

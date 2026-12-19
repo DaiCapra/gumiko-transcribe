@@ -105,6 +105,8 @@ public sealed class DictationController : IDictationController, IDisposable
 
     public string? LoadingModelId => _runner.LoadingModelId;
 
+    public bool IsModelLoaded => _runner.IsLoaded;
+
     public DictationState State
     {
         get
@@ -192,6 +194,9 @@ public sealed class DictationController : IDictationController, IDisposable
             _recording = recording;
             SetState(new DictationState(DictationStatus.Recording));
         }
+
+        // An unloaded model loads while the user speaks, so less of the wait is left after release.
+        _ = _runner.ReloadAsync(recording.Model);
 
         try
         {
@@ -294,6 +299,24 @@ public sealed class DictationController : IDictationController, IDisposable
             _log.Write("Clip cancelled");
             SetState(new DictationState(DictationStatus.Idle, Strings.Dictation_Cancelled));
         }
+    }
+
+    public async Task UnloadModelAsync()
+    {
+        Task unloading;
+
+        // Under the lock, so a press right after this queues its load behind the unload.
+        lock (_lock)
+        {
+            if (_state.Status != DictationStatus.Idle || !_runner.IsLoaded)
+            {
+                return;
+            }
+
+            unloading = _runner.UnloadAsync();
+        }
+
+        await unloading;
     }
 
     public void Dispose()

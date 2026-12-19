@@ -40,6 +40,10 @@ public sealed partial class ActiveModelViewModel : LoadableViewModel
     [ObservableProperty]
     public partial bool IsSwitching { get; private set; }
 
+    /// <summary>True while the model is in memory. After unloading, the next recording loads it again.</summary>
+    [ObservableProperty]
+    public partial bool IsInMemory { get; private set; }
+
     [ObservableProperty]
     public partial bool HasDownloads { get; private set; }
 
@@ -51,6 +55,9 @@ public sealed partial class ActiveModelViewModel : LoadableViewModel
     public string Text => Name ?? Strings.ActiveModel_None;
 
     protected override Task LoadContentAsync() => RefreshAsync();
+
+    [RelayCommand]
+    private Task Unload() => _dictation.UnloadModelAsync();
 
     [RelayCommand]
     private void Pause(DownloadItemViewModel download) => _models.CancelDownload(download.Id);
@@ -112,5 +119,6 @@ public sealed partial class ActiveModelViewModel : LoadableViewModel
     {
         var loading = _dictation.LoadingModelId;
         IsSwitching = loading is not null && loading == _activeId;
+        IsInMemory = _dictation.IsModelLoaded;
     }
 }

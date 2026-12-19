@@ -46,6 +46,18 @@
   <data name="Tray_Open" xml:space="preserve">
     <value>Abrir</value>
   </data>
+  <data name="Tray_Model" xml:space="preserve">
+    <value>Modelo: {0}</value>
+  </data>
+  <data name="Tray_ManageModels" xml:space="preserve">
+    <value>Administrar modelos…</value>
+  </data>
+  <data name="UnloadModel" xml:space="preserve">
+    <value>Descargar modelo de la memoria</value>
+  </data>
+  <data name="UnloadModel_ToolTip" xml:space="preserve">
+    <value>Quita el modelo de la memoria para liberarla. Se volverá a cargar en la próxima grabación.</value>
+  </data>
   <data name="Tray_Exit" xml:space="preserve">
     <value>Salir</value>
   </data>

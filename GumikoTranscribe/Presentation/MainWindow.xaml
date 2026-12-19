@@ -6,6 +6,7 @@
         xmlns:history="clr-namespace:GumikoTranscribe.Presentation.History"
         xmlns:log="clr-namespace:GumikoTranscribe.Presentation.Log"
         xmlns:models="clr-namespace:GumikoTranscribe.Presentation.Models"
+        xmlns:controls="clr-namespace:GumikoTranscribe.Presentation.Controls"
         xmlns:presentation="clr-namespace:GumikoTranscribe.Presentation"
         xmlns:settings="clr-namespace:GumikoTranscribe.Presentation.Settings"
         xmlns:words="clr-namespace:GumikoTranscribe.Presentation.Words"
@@ -127,6 +128,7 @@
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
@@ -142,7 +144,7 @@
                                         <Style TargetType="Ellipse">
                                             <Setter Property="Fill" Value="{DynamicResource AccentHoverBrush}" />
                                             <Style.Triggers>
-                                                <DataTrigger Binding="{Binding HasModel}" Value="False">
+                                                <DataTrigger Binding="{Binding IsInMemory}" Value="False">
                                                     <Setter Property="Fill" Value="{DynamicResource MutedTextBrush}" />
                                                 </DataTrigger>
                                                 <DataTrigger Binding="{Binding IsSwitching}" Value="True">
@@ -158,9 +160,29 @@
                                        FontSize="12"
                                        TextTrimming="CharacterEllipsis"
                                        VerticalAlignment="Center" />
+                            <!-- Frees the model's memory; the next recording loads it again. -->
+                            <Button Grid.Column="2"
+                                    Style="{StaticResource IconButton}"
+                                    Padding="4,5.5,4,2.5"
+                                    Margin="4,-4,-4,-4"
+                                    VerticalAlignment="Center"
+                                    Content="{StaticResource EjectIcon}"
+                                    ToolTip="{loc:Text UnloadModel_ToolTip}"
+                                    AutomationProperties.Name="{loc:Text UnloadModel}"
+                                    Command="{Binding UnloadCommand}"
+                                    Visibility="{Binding IsInMemory, Converter={StaticResource BoolToVisibility}}">
+                                <!-- Smaller than other icons, to suit the text; the uneven padding lines the glyph up with it. -->
+                                <Button.ContentTemplate>
+                                    <DataTemplate>
+                                        <controls:Icon Width="12" Height="12"
+                                                       Glyph="{Binding}"
+                                                       Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                    </DataTemplate>
+                                </Button.ContentTemplate>
+                            </Button>
                             <!-- Each running download, and each paused part-way, with buttons to pause or resume it and to delete it. -->
                             <ItemsControl Grid.Row="1"
-                                          Grid.ColumnSpan="2"
+                                          Grid.ColumnSpan="3"
                                           Margin="0,6,0,0"
                                           ItemsSource="{Binding Downloads}"
                                           Visibility="{Binding HasDownloads, Converter={StaticResource BoolToVisibility}}">

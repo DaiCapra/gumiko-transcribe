@@ -46,6 +46,18 @@
   <data name="Tray_Open" xml:space="preserve">
     <value>打开</value>
   </data>
+  <data name="Tray_Model" xml:space="preserve">
+    <value>模型：{0}</value>
+  </data>
+  <data name="Tray_ManageModels" xml:space="preserve">
+    <value>管理模型…</value>
+  </data>
+  <data name="UnloadModel" xml:space="preserve">
+    <value>卸载模型</value>
+  </data>
+  <data name="UnloadModel_ToolTip" xml:space="preserve">
+    <value>卸载模型以释放内存。下次录音时会重新加载。</value>
+  </data>
   <data name="Tray_Exit" xml:space="preserve">
     <value>退出</value>
   </data>

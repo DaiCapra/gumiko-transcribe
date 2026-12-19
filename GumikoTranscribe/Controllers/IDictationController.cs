@@ -54,7 +54,10 @@ public interface IDictationController
     /// <summary>Id of the model being loaded after a switch, or null when none is.</summary>
     string? LoadingModelId { get; }
 
-    /// <summary><see cref="LoadingModelId"/> changed. May be raised on any thread.</summary>
+    /// <summary>True while a model is in memory.</summary>
+    bool IsModelLoaded { get; }
+
+    /// <summary><see cref="LoadingModelId"/> or <see cref="IsModelLoaded"/> changed. May be raised on any thread.</summary>
     event Action? LoadingChanged;
 
     /// <summary>Starts listening for the hotkey and loads the active model. Call once, on the UI thread.</summary>
@@ -71,4 +74,10 @@ public interface IDictationController
     /// Does nothing when idle.
     /// </summary>
     void Cancel();
+
+    /// <summary>
+    /// Frees the active model's memory. It stays the active model, and the next recording loads it again.
+    /// Does nothing while a clip is under way or when no model is loaded.
+    /// </summary>
+    Task UnloadModelAsync();
 }

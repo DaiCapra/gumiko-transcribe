@@ -46,6 +46,18 @@
   <data name="Tray_Open" xml:space="preserve">
     <value>Apri</value>
   </data>
+  <data name="Tray_Model" xml:space="preserve">
+    <value>Modello: {0}</value>
+  </data>
+  <data name="Tray_ManageModels" xml:space="preserve">
+    <value>Gestisci modelli…</value>
+  </data>
+  <data name="UnloadModel" xml:space="preserve">
+    <value>Rimuovi modello dalla memoria</value>
+  </data>
+  <data name="UnloadModel_ToolTip" xml:space="preserve">
+    <value>Rimuovi il modello per liberare memoria. Verrà ricaricato alla prossima registrazione.</value>
+  </data>
   <data name="Tray_Exit" xml:space="preserve">
     <value>Esci</value>
   </data>

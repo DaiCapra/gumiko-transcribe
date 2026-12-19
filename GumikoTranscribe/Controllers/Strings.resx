@@ -54,6 +54,22 @@
     <value>Open</value>
     <comment>Tray icon menu.</comment>
   </data>
+  <data name="Tray_Model" xml:space="preserve">
+    <value>Model: {0}</value>
+    <comment>Tray icon menu. {0} is the active model's name.</comment>
+  </data>
+  <data name="Tray_ManageModels" xml:space="preserve">
+    <value>Manage models…</value>
+    <comment>Tray icon menu.</comment>
+  </data>
+  <data name="UnloadModel" xml:space="preserve">
+    <value>Unload model</value>
+    <comment>Tray icon menu, and the accessible name of the sidebar button. Frees the model's memory; its files stay on disk.</comment>
+  </data>
+  <data name="UnloadModel_ToolTip" xml:space="preserve">
+    <value>Unload model to free memory. It loads again when you next record.</value>
+    <comment>Sidebar button next to the active model.</comment>
+  </data>
   <data name="Tray_Exit" xml:space="preserve">
     <value>Exit</value>
     <comment>Tray icon menu.</comment>

@@ -24,6 +24,8 @@ internal sealed class ModelRunner(
 
     public string? LoadingModelId => _preloader.LoadingModelId;
 
+    public bool IsLoaded => transcriber.LoadedModelPath is not null;
+
     /// <summary>What the model runs on, for the log.</summary>
     public string? Device => transcriber.Device;
 
@@ -39,6 +41,13 @@ internal sealed class ModelRunner(
 
         await _preloader.LoadAsync(model, model is null ? null : store.GetPath(model), CurrentAccelerator());
     }
+
+    /// <inheritdoc cref="ModelPreloader.UnloadAsync"/>
+    public Task UnloadAsync() => _preloader.UnloadAsync(CurrentAccelerator());
+
+    /// <inheritdoc cref="ModelPreloader.ReloadAsync"/>
+    public Task ReloadAsync(ModelInfo model) =>
+        _preloader.ReloadAsync(model, store.GetPath(model), CurrentAccelerator());
 
     /// <summary>Transcribes a piece of a clip with its model.</summary>
     public async Task<string> TranscribeAsync(ModelInfo model, float[] piece, string? language, CancellationToken cancellation)

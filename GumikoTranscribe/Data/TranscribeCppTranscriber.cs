@@ -55,7 +55,8 @@ public sealed class TranscribeCppTranscriber(IAppLog? log = null, int threads = 
 
         try
         {
-            UnloadCore();
+            // Freeing a large model can take a moment, so keep it off the caller's thread.
+            await Task.Run(UnloadCore);
         }
         finally
         {

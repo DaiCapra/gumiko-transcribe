@@ -46,6 +46,18 @@
   <data name="Tray_Open" xml:space="preserve">
     <value>Öppna</value>
   </data>
+  <data name="Tray_Model" xml:space="preserve">
+    <value>Modell: {0}</value>
+  </data>
+  <data name="Tray_ManageModels" xml:space="preserve">
+    <value>Hantera modeller…</value>
+  </data>
+  <data name="UnloadModel" xml:space="preserve">
+    <value>Ta bort modellen ur minnet</value>
+  </data>
+  <data name="UnloadModel_ToolTip" xml:space="preserve">
+    <value>Ta bort modellen ur minnet för att frigöra det. Den läses in igen vid nästa inspelning.</value>
+  </data>
   <data name="Tray_Exit" xml:space="preserve">
     <value>Avsluta</value>
   </data>

@@ -46,6 +46,18 @@
   <data name="Tray_Open" xml:space="preserve">
     <value>Öffnen</value>
   </data>
+  <data name="Tray_Model" xml:space="preserve">
+    <value>Modell: {0}</value>
+  </data>
+  <data name="Tray_ManageModels" xml:space="preserve">
+    <value>Modelle verwalten…</value>
+  </data>
+  <data name="UnloadModel" xml:space="preserve">
+    <value>Modell entladen</value>
+  </data>
+  <data name="UnloadModel_ToolTip" xml:space="preserve">
+    <value>Modell entladen, um Speicher freizugeben. Bei der nächsten Aufnahme wird es wieder geladen.</value>
+  </data>
   <data name="Tray_Exit" xml:space="preserve">
     <value>Beenden</value>
   </data>

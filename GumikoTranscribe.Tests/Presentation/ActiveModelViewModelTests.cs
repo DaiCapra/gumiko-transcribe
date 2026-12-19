@@ -94,6 +94,20 @@ public class ActiveModelViewModelTests
         await _models.Received(1).DeleteAsync("base");
     }
 
+    [Fact]
+    public async Task Shows_Unloaded_Model()
+    {
+        _dictation.IsModelLoaded.Returns(true);
+        var viewModel = await LoadAsync(State("base", ModelStatus.Active));
+        Assert.True(viewModel.IsInMemory);
+
+        _dictation.IsModelLoaded.Returns(false);
+        _dictation.LoadingChanged += Raise.Event<Action>();
+
+        Assert.False(viewModel.IsInMemory);
+        Assert.Equal("base", viewModel.Name);
+    }
+
     private async Task<ActiveModelViewModel> LoadAsync(params ModelState[] states)
     {
         _models.GetModelsAsync().Returns(states);

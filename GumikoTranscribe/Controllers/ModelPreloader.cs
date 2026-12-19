@@ -14,7 +14,10 @@ internal sealed class ModelPreloader(ITranscriber transcriber, ISettingsStore se
     private string? _loadingModelId;
     private int _generation;
 
-    /// <summary><see cref="LoadingModelId"/> changed. May be raised on any thread.</summary>
+    // Set by UnloadAsync, until a model is loaded again.
+    private bool _unloaded;
+
+    /// <summary><see cref="LoadingModelId"/> changed, or the model was unloaded. May be raised on any thread.</summary>
     public event Action? LoadingChanged;
 
     public string? LoadingModelId
@@ -42,6 +45,7 @@ internal sealed class ModelPreloader(ITranscriber transcriber, ISettingsStore se
             }
 
             _wanted = (path, accelerator);
+            _unloaded = false;
             generation = ++_generation;
         }
 
@@ -80,6 +84,39 @@ internal sealed class ModelPreloader(ITranscriber transcriber, ISettingsStore se
             // A newer load may have started meanwhile; it clears its own.
             SetLoading(generation, null);
         }
+    }
+
+    /// <summary>
+    /// Frees the loaded model's memory. It stays the wanted one, so <see cref="LoadAsync"/> leaves it unloaded
+    /// until the model or the accelerator changes, or <see cref="ReloadAsync"/> is called.
+    /// </summary>
+    public async Task UnloadAsync(Accelerator accelerator)
+    {
+        lock (_lock)
+        {
+            _wanted = (transcriber.LoadedModelPath, accelerator);
+            _unloaded = true;
+        }
+
+        await transcriber.UnloadAsync();
+        log.Write("Unloaded the model to free memory");
+        LoadingChanged?.Invoke();
+    }
+
+    /// <summary>Loads the model again after <see cref="UnloadAsync"/>. Does nothing when it wasn't unloaded.</summary>
+    public Task ReloadAsync(ModelInfo model, string path, Accelerator accelerator)
+    {
+        lock (_lock)
+        {
+            if (!_unloaded)
+            {
+                return Task.CompletedTask;
+            }
+
+            _wanted = default;
+        }
+
+        return LoadAsync(model, path, accelerator);
     }
 
     /// <summary>

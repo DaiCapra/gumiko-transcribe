@@ -440,6 +440,38 @@ public class DictationControllerTests
         Assert.Equal(["tiny", null], seen);
     }
 
+    [Fact]
+    public async Task Unloads_When_Idle()
+    {
+        _transcriber.LoadedModelPath.Returns("tiny.bin");
+
+        await _controller.UnloadModelAsync();
+
+        await _transcriber.Received(1).UnloadAsync();
+    }
+
+    [Fact]
+    public async Task Keeps_Model_While_Recording()
+    {
+        _transcriber.LoadedModelPath.Returns("tiny.bin");
+        await _controller.PressAsync();
+
+        await _controller.UnloadModelAsync();
+
+        await _transcriber.DidNotReceive().UnloadAsync();
+    }
+
+    [Fact]
+    public async Task Reloads_On_Press()
+    {
+        _transcriber.LoadedModelPath.Returns("tiny.bin");
+        await _controller.UnloadModelAsync();
+
+        await _controller.PressAsync();
+
+        await WaitForLoadAsync(Accelerator.Gpu);
+    }
+
     private static async Task WaitUntilAsync(Func<bool> condition)
     {
         for (var i = 0; i < 200 && !condition(); i++)

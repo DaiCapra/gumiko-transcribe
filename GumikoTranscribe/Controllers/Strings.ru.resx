@@ -46,6 +46,18 @@
   <data name="Tray_Open" xml:space="preserve">
     <value>Открыть</value>
   </data>
+  <data name="Tray_Model" xml:space="preserve">
+    <value>Модель: {0}</value>
+  </data>
+  <data name="Tray_ManageModels" xml:space="preserve">
+    <value>Управление моделями…</value>
+  </data>
+  <data name="UnloadModel" xml:space="preserve">
+    <value>Выгрузить модель</value>
+  </data>
+  <data name="UnloadModel_ToolTip" xml:space="preserve">
+    <value>Выгрузить модель, чтобы освободить память. Она загрузится снова при следующей записи.</value>
+  </data>
   <data name="Tray_Exit" xml:space="preserve">
     <value>Выход</value>
   </data>

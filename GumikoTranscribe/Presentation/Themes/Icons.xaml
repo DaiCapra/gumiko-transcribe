@@ -39,5 +39,6 @@
     <sys:String x:Key="BookIcon">&#xE82D;</sys:String>
     <sys:String x:Key="AddIcon">&#xE710;</sys:String>
     <sys:String x:Key="EditIcon">&#xE70F;</sys:String>
+    <sys:String x:Key="EjectIcon">&#xF847;</sys:String>
 
 </ResourceDictionary>

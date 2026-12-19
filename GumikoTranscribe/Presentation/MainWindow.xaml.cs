@@ -34,14 +34,15 @@ public partial class MainWindow : Window
         LogViewModel log,
         UpdateViewModel update,
         ISettingsController settingsController,
-        IModelsController modelsController)
+        IModelsController modelsController,
+        TrayModelsViewModel trayModels)
     {
         InitializeComponent();
 
         _settings = settingsController;
         Motion.IsEnabled = () => _settings.Animations;
         // Exit shuts down rather than closing the window, which may never have been shown when starting in the tray.
-        _tray = new TrayIcon(BringToFront, () => Application.Current.Shutdown());
+        _tray = new TrayIcon(trayModels, BringToFront, ShowModels, () => Application.Current.Shutdown());
         Closed += (_, _) =>
         {
             _closed = true;
@@ -101,6 +102,12 @@ public partial class MainWindow : Window
     }
 
     private void OnActiveModelClick(object sender, RoutedEventArgs e) => Tabs.SelectedItem = ModelsTab;
+
+    private void ShowModels()
+    {
+        BringToFront();
+        Tabs.SelectedItem = ModelsTab;
+    }
 
     private void OnMinimizeClick(object sender, RoutedEventArgs e) => SystemCommands.MinimizeWindow(this);
 
