@@ -70,7 +70,7 @@ public partial class App : Application
             // Hidden until the hotkey is held; it shows and hides itself.
             _services.GetRequiredService<RecordingOverlay>();
 
-            // After the window, on the UI thread: the keyboard hook needs this thread's message loop.
+            // After the window, so it is there to show the first clip.
             _services.GetRequiredService<IDictationController>().Start();
             _services.GetRequiredService<ISoundsController>().Start();
 

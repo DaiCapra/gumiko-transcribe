@@ -147,6 +147,11 @@ public sealed class DictationController : IDictationController, IDisposable
         {
             if (_state.Status != DictationStatus.Idle)
             {
+                if (_state.Status == DictationStatus.Transcribing)
+                {
+                    _log.Write("Press ignored: the last clip is still being transcribed");
+                }
+
                 return;
             }
 

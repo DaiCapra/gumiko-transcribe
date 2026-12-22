@@ -3,20 +3,21 @@ namespace GumikoTranscribe.Data;
 /// <summary>
 /// Watches the keyboard system-wide for one key combination and reports when it goes down and up,
 /// so it can be held. The main key's auto-repeat is always swallowed; the key itself only when the
-/// combination says to consume it.
+/// combination says to consume it. The events are raised one at a time, in the order the keys were
+/// pressed, on a background thread of the hook's own.
 /// </summary>
 public interface IKeyboardHook
 {
-    /// <summary>The combination went down. Raised once per hold, on the thread that called <see cref="Install"/>.</summary>
+    /// <summary>The combination went down. Raised once per hold.</summary>
     event Action? Pressed;
 
-    /// <summary>The held combination was let go. Raised on the thread that called <see cref="Install"/>.</summary>
+    /// <summary>The held combination was let go.</summary>
     event Action? Released;
 
-    /// <summary>Esc went down while <see cref="CatchEscape"/> is on. Raised on the thread that called <see cref="Install"/>.</summary>
+    /// <summary>Esc went down while <see cref="CatchEscape"/> is on.</summary>
     event Action? EscapePressed;
 
-    /// <summary>Starts watching. Call from a thread with a message loop, such as the UI thread. Safe to call twice.</summary>
+    /// <summary>Starts watching, from any thread. Safe to call twice.</summary>
     void Install();
 
     void SetCombo(HotKey combo);

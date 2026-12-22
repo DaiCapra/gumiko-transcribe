@@ -388,6 +388,21 @@ public class DictationControllerTests
     }
 
     [Fact]
+    public async Task Logs_Ignored_Press()
+    {
+        var text = new TaskCompletionSource<string>();
+        _transcriber.TranscribeAsync(Arg.Any<float[]>(), Arg.Any<string?>(), Arg.Any<IReadOnlyList<string>?>(), Arg.Any<CancellationToken>()).Returns(text.Task);
+        await _controller.PressAsync();
+        var release = _controller.ReleaseAsync();
+
+        await _controller.PressAsync();
+
+        _log.Received(1).Write(Arg.Is<string>(message => message.StartsWith("Press ignored")));
+        text.SetResult("hello");
+        await release;
+    }
+
+    [Fact]
     public void Hotkey_Starts_Recording()
     {
         _controller.Start();
